@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Products, cart and checkout come from Shopify (Storefront API in `src/lib/shopify.ts`, cart in `src/stores/cartStore.ts`); never add local/mock products or a custom checkout form. Why: orders must be real Shopify orders.
+- Category pills filter on the Shopify product type; shade swatches read the "Shade" option and colours from `src/lib/shades.ts`. Why: new products added in Shopify show up without code changes.
